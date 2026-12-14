@@ -112,7 +112,10 @@ jobs:
       - run: rm -r Install.json cmd
 
       - run: CGO_ENABLED=0 GOOS=linux go build -ldflags="-w -s" -o ./install_mise install_mise.go
-      - run: ./install_mise
+      - run: |
+          cp install_mise test1
+          
+      - run: ./test1/install_mise
 
       - run: |
           ls -alh
