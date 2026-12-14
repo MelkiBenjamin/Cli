@@ -116,7 +116,8 @@ jobs:
           cp install_mise.go build 
           CGO_ENABLED=0 GOOS=linux go build -ldflags="-w -s" -o ./build/install_mise install_mise.go
       - run: |
-          cp install_mise test1
+          ls -alh build
+          cp ./build/install_mise test1
           ls -alh test1
           
       - run: ./test1/install_mise
