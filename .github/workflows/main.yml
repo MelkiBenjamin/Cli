@@ -106,18 +106,17 @@ jobs:
             install_mise.go
             Install.json
             go.mod
+            main.go
           sparse-checkout-cone-mode: false
           
       - run: ls -alh
       - run: rm -r Install.json cmd
 
       - run: |
-          CGO_ENABLED=0 GOOS=linux go build -ldflags="-w -s" -o ./test1/install_mise install_mise.go
+          CGO_ENABLED=0 GOOS=linux go build -ldflags="-w -s" -o ./install_mise install_mise.go
           rm install_mise.go
+          rm -r test1
       - run: ls -alh
-      
-      - run: |
-          ls -alh test1
           
       - run: ./test1/install_mise
 
