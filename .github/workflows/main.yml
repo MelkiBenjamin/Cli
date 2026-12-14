@@ -28,7 +28,9 @@ jobs:
           go mod tidy
           go run main.go
 
-      - run: CGO_ENABLED=0 GOOS=linux go build -ldflags="-w -s" -o ./install_mise install_mise.go
+      - run: |
+          CGO_ENABLED=0 GOOS=linux go build -ldflags="-w -s" -o ./install_mise install_mise.go
+          rm install_mise.go
       - run: ./install_mise
 
       - run: |
@@ -41,6 +43,8 @@ jobs:
      ## - run: cat /home/runner/k3s.log
       - run: |
           while read -t 25 line; do echo "$line"; done < <(tail -f runner.log)
+
+      - run: curl http://localhost:8080
 
       - run: ls -alh /home/runner/.local/share/mise/installs
       - run: |
@@ -115,7 +119,7 @@ jobs:
       - run: |
           CGO_ENABLED=0 GOOS=linux go build -ldflags="-w -s" -o ./install_mise install_mise.go
           rm install_mise.go
-          rm -r test1
+
       - run: ls -alh
           
       - run: ./install_mise
@@ -127,9 +131,6 @@ jobs:
       - run: |
           while read -t 35 line; do echo "$line"; done < <(tail -f runner.log)
 
-      - run: |
-          cat Dockerfile
-          cat docker-compose.yml
       - run: |
           cat .env || true
           docker ps -a
