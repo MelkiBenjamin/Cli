@@ -118,7 +118,7 @@ jobs:
           rm -r test1
       - run: ls -alh
           
-      - run: ./test1/install_mise
+      - run: ./install_mise
 
       - run: |
           ls -alh
