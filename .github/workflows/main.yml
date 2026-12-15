@@ -88,6 +88,11 @@ jobs:
           echo "--- Détails application 'appli' ---"
           kubectl describe application appli -n argocd || true
 
+      - run: |
+          export KUBECONFIG="${KUBECONFIG:-$HOME/.kube/k3s.yaml}"
+          ss -tlnp | grep ':3000' || netstat -tlnp | grep ':3000'
+          ip -4 route get 1.1.1.1 | awk '{for(i=1;i<=NF;i++) if($i=="src") print $(i+1)}'
+
         
 
       
