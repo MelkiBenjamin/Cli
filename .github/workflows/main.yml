@@ -92,7 +92,12 @@ jobs:
           export KUBECONFIG="${KUBECONFIG:-$HOME/.kube/k3s.yaml}"
           ss -tlnp | grep ':3000' || netstat -tlnp | grep ':3000'
           ip -4 route get 1.1.1.1 | awk '{for(i=1;i<=NF;i++) if($i=="src") print $(i+1)}'
-          echo fait
+          echo fait1
+          VM_IP=$(ip -4 route get 1.1.1.1 | awk '{for(i=1;i<=NF;i++) if($i=="src") print $(i+1)}')
+          sed -i "s|localhost:3000|${VM_IP}:3000|g" application.yaml
+          kubectl apply -f application.yaml
+          kubectl annotate application appli -n argocd argocd.argoproj.io/refresh="hard" --overwrite
+          echo fait2
           sleep 10
           kubectl get applications -n argocd -o wide
           kubectl describe application appli -n argocd | grep -A 12 "^Status:" || true
