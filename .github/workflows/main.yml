@@ -46,9 +46,12 @@ jobs:
       - run: |
           export KUBECONFIG="${KUBECONFIG:-$HOME/.kube/k3s.yaml}"
           kubectl get all -n appli
-
-     # - run: kubectl port
-          
+          echo "--- Applications Argo CD ---"
+          kubectl get applications -n argocd -o wide || true
+          echo "--- Détails application 'appli' ---"
+          kubectl describe application appli -n argocd || true
+          echo "--- Pods Argo CD ---"
+          kubectl get pods -n argocd        
 
       - run: curl http://localhost:8080
 
