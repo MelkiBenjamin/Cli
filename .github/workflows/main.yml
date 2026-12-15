@@ -80,6 +80,7 @@ jobs:
           kubectl get applications -n argocd -o wide || true
           echo "--- Détails application 'appli' ---"
           kubectl describe application appli -n argocd || true
+          kubectl apply -f application.
 
         
 
