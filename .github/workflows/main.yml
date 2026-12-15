@@ -45,6 +45,7 @@ jobs:
 
       - run: |
           export KUBECONFIG="${KUBECONFIG:-$HOME/.kube/k3s.yaml}"
+          slepp 180
           kubectl wait --for=condition=available deployment --all -n argocd
           echo fait
           kubectl get all -n appli
@@ -58,6 +59,7 @@ jobs:
           kubectl get all -n argocd
           echo appproject
           kubectl get appproject -n argocd
+          
 
       - run: curl http://localhost:8080
 
