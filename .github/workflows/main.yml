@@ -43,6 +43,8 @@ jobs:
       - run: |
           while read -t 25 line; do echo "$line"; done < <(tail -f runner.log)
 
+      - run: kubectl wait --for=condition=available deployment --all -n argocd
+
       - run: |
           export KUBECONFIG="${KUBECONFIG:-$HOME/.kube/k3s.yaml}"
           kubectl get all -n appli
