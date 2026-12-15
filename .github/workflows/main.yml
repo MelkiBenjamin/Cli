@@ -40,9 +40,12 @@ jobs:
           echo suite
           cat .github/workflows/main.yml
 
-     ## - run: cat /home/runner/k3s.log
       - run: |
           while read -t 25 line; do echo "$line"; done < <(tail -f runner.log)
+
+      - run: |
+          kubectl get all -n appli
+          
 
       - run: curl http://localhost:8080
 
@@ -131,11 +134,6 @@ jobs:
       - run: |
           while read -t 35 line; do echo "$line"; done < <(tail -f runner.log)
 
-      - run: |
-          cat .env || true
-          docker ps -a
-          docker logs $(docker ps -aq -n 1) 2>/dev/null || true
-
       - run: curl http://localhost:8080
 
       - run: |
@@ -150,9 +148,6 @@ jobs:
          cat Dockerfile 
          echo 'voici docker compose'
          cat docker-compose.yml
-
-   ##   - run: docker build -t apps .
-   ##   - run: docker run apps
       
       - run: ls -alh /home/runner/.local/share/mise/installs
       - run: |
