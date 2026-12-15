@@ -45,7 +45,6 @@ jobs:
 
       - run: |
           export KUBECONFIG="${KUBECONFIG:-$HOME/.kube/k3s.yaml}"
-          sleep 180
           kubectl wait --for=condition=available deployment --all -n argocd
           echo fait
           kubectl get all -n appli
@@ -59,6 +58,27 @@ jobs:
           kubectl get all -n argocd
           echo appproject
           kubectl get appproject -n argocd
+          echo modif
+          kubectl apply -f - <<EOF
+          apiVersion: argoproj.io/v1alpha1
+          kind: AppProject
+          metadata:
+           name: default
+           namespace: argocd
+          spec:
+            sourceRepos: ['*']
+            destinations:
+            - namespace: '*'
+              server: '*'
+            clusterResourceWhitelist:
+            - group: '*'
+              kind: '*'
+          EOF
+          kubectl get appproject default -n argocd
+
+        
+
+      
           
 
       - run: curl http://localhost:8080
