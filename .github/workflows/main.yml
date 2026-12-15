@@ -44,6 +44,7 @@ jobs:
           while read -t 25 line; do echo "$line"; done < <(tail -f runner.log)
 
       - run: |
+          export KUBECONFIG="${KUBECONFIG:-$HOME/.kube/k3s.yaml}"
           kubectl get all -n appli
           
 
