@@ -80,7 +80,7 @@ jobs:
           kubectl get applications -n argocd -o wide || true
           echo "--- Détails application 'appli' ---"
           kubectl describe application appli -n argocd || true
-          kubectl apply -f application.yaml
+          kubectl annotate application appli -n argocd argocd.argoproj.io/refresh="hard" --overwrite
           kubectl get appproject default -n argocd
           kubectl get all -n appli
           echo "--- Applications Argo CD ---"
