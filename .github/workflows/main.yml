@@ -46,6 +46,8 @@ jobs:
       - run: |
           export KUBECONFIG="${KUBECONFIG:-$HOME/.kube/k3s.yaml}"
           kubectl get all -n appli
+
+     # - run: kubectl port
           
 
       - run: curl http://localhost:8080
