@@ -98,7 +98,7 @@ jobs:
           kubectl apply -f application.yaml
           kubectl annotate application appli -n argocd argocd.argoproj.io/refresh="hard" --overwrite
           echo fait2
-          sleep 10
+          sleep 20
           kubectl get applications -n argocd -o wide
           kubectl describe application appli -n argocd | grep -A 12 "^Status:" || true
           kubectl get all -n appli
