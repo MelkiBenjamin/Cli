@@ -476,7 +476,7 @@ jobs:
     steps:
     - uses: actions/checkout@v7.0.1
     - name: Build Docker Image
-      run: docker build --network=host --progress=plain -t app-prod .
+      run: docker build --network=host --progress=plain -t app-prod:v1 .
 `
 	if isMicro {
         workflowContent += `
@@ -501,7 +501,7 @@ var cmdDockerizer = `
     sed -i '1,5d' Dockerfile && \
     sed -i '1,3d' docker-compose.yml && \
 	cp .env.example .env && \
-    sed -i "s|.*build:.*|    image: app-prod|" docker-compose.yml && \
+    sed -i "s|.*build:.*|    image: app-prod:v1|" docker-compose.yml && \
     sed -i '/context:/d; /dockerfile:/d' docker-compose.yml && \
 	{ find . -name "*.go" -exec grep -qE "http\.ListenAndServe|http\.Serve|Listen\(" {} + || \
     sed -i -e "/EXPOSE/d" -e "/HEALTHCHECK/,+1d" Dockerfile; }
@@ -556,7 +556,8 @@ func microservicesk8s(misePath string) bool {
 }
 
 func gitAddCommitPush() {
-	runShell("git add --ignore-errors Dockerfile docker-compose.yml .env *.go go.mod *.yaml .github/ docker-compose/")
+	runShell("git add Dockerfile docker-compose.yml .env *.go go.mod *.yaml .github/")
+	runShell("ls docker-compose/ && git add docker-compose/"
 	runShell("git commit -m 'Zero-Touch: Auto-generated pipeline'")
 	runShell("git push -u origin main --force")
 	fmt.Println("[+] Pipeline GitOps déployé !")
