@@ -98,7 +98,12 @@ jobs:
           kubectl get applications -n argocd -o wide || true
           kubectl get ns appli || true
      
- ##     - run: curl http://localhost:8080
+      - run: |
+          kubectl port-forward svc/app -n appli 8080:8080 &
+          PF_PID=$!
+          sleep 2
+          curl -i -s http://127.0.0.1:8080/ | head -n 20 || true
+          curl http://localhost:8080
 
       - run: ls -alh /home/runner/.local/share/mise/installs
       - run: |
