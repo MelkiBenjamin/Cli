@@ -498,9 +498,9 @@ jobs:
         workflowContent += `
     - name: install argocd
       run: |
-        kubectl create namespace argocd 
+        kubectl create namespace argocd
         kubectl apply -n argocd --server-side --force-conflicts -f https://raw.githubusercontent.com/argoproj/argo-cd/v3.5.6/manifests/core-install.yaml
-		kubectl wait --for=condition=available deployment --all -n argocd
+        kubectl wait --for=condition=available deployment --all -n argocd
     - name: Deploy Kubernetes
       run: kubectl apply -f application.yaml
 `
