@@ -97,6 +97,7 @@ jobs:
       - run: |
           export KUBECONFIG="${KUBECONFIG:-$HOME/.kube/k3s.yaml}"
           kubectl port-forward svc/app -n appli 8080:8080 &
+          sleep 5
           curl -i -s http://127.0.0.1:8080/
 
       - run: ls -alh /home/runner/.local/share/mise/installs
