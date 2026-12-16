@@ -501,6 +501,10 @@ jobs:
         kubectl create namespace argocd
         kubectl apply -n argocd --server-side --force-conflicts -f https://raw.githubusercontent.com/argoproj/argo-cd/v3.5.6/manifests/core-install.yaml
         kubectl wait --for=condition=available deployment --all -n argocd
+	- run: |
+	    docker save app-prod:v1 -o /tmp/app-prod-v1.tar
+        k3s ctr images import /tmp/app-prod-v1.tar
+        rm -f /tmp/app-prod-v1.tar
     - name: Deploy Kubernetes
       run: kubectl apply -f application.yaml
 `
