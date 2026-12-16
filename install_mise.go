@@ -502,8 +502,6 @@ jobs:
         kubectl apply -n argocd --server-side --force-conflicts -f https://raw.githubusercontent.com/argoproj/argo-cd/v3.5.6/manifests/core-install.yaml
         kubectl wait --for=condition=available deployment --all -n argocd
     - run: |
-        export SOCK_PATH="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/k3s/containerd/containerd.sock"
-        ls -la "$SOCK_PATH"
         SOCK_PATH="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/k3s/containerd/containerd.sock"
         docker save app-prod:v1 -o /tmp/app-prod-v1.tar
         k3s ctr --address "$SOCK_PATH" --namespace k8s.io images import /tmp/app-prod-v1.tar
