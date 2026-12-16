@@ -89,8 +89,11 @@ jobs:
      #     sed -i "s|localhost:3000|${VM_IP}:3000|g" application.yaml
      #     kubectl apply -f application.yaml
      #     kubectl annotate application appli -n argocd argocd.argoproj.io/refresh="hard" --overwrite
+      - run: |
+          export KUBECONFIG="${KUBECONFIG:-$HOME/.kube/k3s.yaml}"
+          kubectl get ns appli
+          kubectl get all,cm -n appli
      
-      
  ##     - run: curl http://localhost:8080
 
       - run: ls -alh /home/runner/.local/share/mise/installs
