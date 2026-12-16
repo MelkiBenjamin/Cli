@@ -506,7 +506,7 @@ jobs:
         ls -la "$SOCK_PATH"
         SOCK_PATH="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/k3s/containerd/containerd.sock"
         docker save app-prod:v1 -o /tmp/app-prod-v1.tar
-        k3s ctr --address "unix://$SOCK_PATH" --namespace k8s.io images import /tmp/app-prod-v1.tar
+        k3s ctr --address "$SOCK_PATH" --namespace k8s.io images import /tmp/app-prod-v1.tar
         rm -f /tmp/app-prod-v1.tar
     - name: Deploy Kubernetes
       run: kubectl apply -f application.yaml
