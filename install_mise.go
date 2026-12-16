@@ -468,6 +468,9 @@ spec:
 	os.WriteFile(filename, []byte(yamlContent), 0644)
 	
 	fmt.Printf("Fichier '%s' créé avec succès avec l'URL : %s\n", filename, repoURL)
+	runShell("echo modif-fichier")
+    runShell("VM_IP=$(hostname -I | cut -d' ' -f1)")
+	runShell("sed -i "s|localhost:3000|${VM_IP}:3000|g" application.yaml")
 	return nil
 }
 
