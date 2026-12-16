@@ -82,6 +82,9 @@ jobs:
           kubectl get applications -n argocd -o wide
           kubectl describe application appli -n a | grep -A 12 "^Status:" || true
           kubectl get all -n appli
+          echo fait3
+          kubectl get deployment app -n appli -o jsonpath='{.spec.template.spec.containers[0].image}{"\n"}'
+          kubectl describe pod -l app=app -n appli | grep -A 20 "^Events:" || true
      #     VM_IP=$(ip -4 route get 1.1.1.1 | awk '{for(i=1;i<=NF;i++) if($i=="src") print $(i+1)}')
      #     sed -i "s|localhost:3000|${VM_IP}:3000|g" application.yaml
      #     kubectl apply -f application.yaml
