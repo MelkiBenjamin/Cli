@@ -557,7 +557,7 @@ func microservicesk8s(misePath string) bool {
 
 func gitAddCommitPush() {
 	runShell("git add Dockerfile docker-compose.yml .env *.go go.mod *.yaml .github/")
-	runShell("ls docker-compose/ && git add docker-compose/"
+	runShell("ls docker-compose/ && git add docker-compose/")
 	runShell("git commit -m 'Zero-Touch: Auto-generated pipeline'")
 	runShell("git push -u origin main --force")
 	fmt.Println("[+] Pipeline GitOps déployé !")
