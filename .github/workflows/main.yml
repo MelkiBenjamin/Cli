@@ -52,7 +52,7 @@ jobs:
           echo "--- Applications Argo CD ---"
           kubectl get applications -n argocd -o wide || true
           echo test
-          kubectl describe application appli -n a | grep -A 12 "^Status:" || true
+          kubectl describe application appli -n argocd | grep -A 12 "^Status:" || true
           echo "--- Détails application 'appli' ---"
           kubectl describe application appli -n argocd || true
           echo "--- Pods Argo CD ---"
