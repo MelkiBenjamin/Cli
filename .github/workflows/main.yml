@@ -46,13 +46,11 @@ jobs:
       - run: |
           sleep 10
           export KUBECONFIG="${KUBECONFIG:-$HOME/.kube/k3s.yaml}"
-          kubectl wait --for=condition=available deployment --all -n argocd
           echo fait
           kubectl get all -n appli
           echo "--- Applications Argo CD ---"
           kubectl get applications -n argocd -o wide || true
           echo test
-          kubectl describe application appli -n argocd | grep -A 12 "^Status:" || true
           echo "--- Détails application 'appli' ---"
           kubectl describe application appli -n argocd || true
           echo "--- Pods Argo CD ---"
@@ -64,27 +62,15 @@ jobs:
           echo modif
           kubectl get appproject default -n argocd
           kubectl get all -n appli
-          echo "--- Applications Argo CD ---"
-          kubectl get applications -n argocd -o wide || true
-          echo "--- Détails application 'appli' ---"
-          kubectl describe application appli -n argocd || true
-          kubectl get appproject default -n argocd
-          kubectl get all -n appli
-          echo "--- Applications Argo CD ---"
-          kubectl get applications -n argocd -o wide || true
-          echo "--- Détails application 'appli' ---"
-          kubectl describe application appli -n argocd || true
-
+          
       - run: |
           export KUBECONFIG="${KUBECONFIG:-$HOME/.kube/k3s.yaml}"
           echo fait2
           sleep 20
-          kubectl get applications -n argocd -o wide
           kubectl describe application appli -n a | grep -A 12 "^Status:" || true
           kubectl get all -n appli
           echo fait3
           kubectl get deployment app -n appli -o jsonpath='{.spec.template.spec.containers[0].image}{"\n"}'
-          kubectl describe pod -l app=app -n appli | grep -A 20 "^Events:" || true
       - run: |
           export KUBECONFIG="${KUBECONFIG:-$HOME/.kube/k3s.yaml}"
           kubectl get ns appli
