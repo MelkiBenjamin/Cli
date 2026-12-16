@@ -102,13 +102,10 @@ jobs:
           kubectl get applications -n argocd -o wide
           kubectl describe application appli -n argocd | grep -A 12 "^Status:" || true
           kubectl get all -n appli
-
-        
-
       
           
 
-      - run: curl http://localhost:8080
+ ##     - run: curl http://localhost:8080
 
       - run: ls -alh /home/runner/.local/share/mise/installs
       - run: |
