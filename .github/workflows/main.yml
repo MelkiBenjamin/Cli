@@ -93,6 +93,10 @@ jobs:
           export KUBECONFIG="${KUBECONFIG:-$HOME/.kube/k3s.yaml}"
           kubectl get ns appli
           kubectl get all,cm -n appli
+      - run: |
+          export KUBECONFIG="${KUBECONFIG:-$HOME/.kube/k3s.yaml}"
+          kubectl get applications -n argocd -o wide || true
+          kubectl get ns appli || true
      
  ##     - run: curl http://localhost:8080
 
