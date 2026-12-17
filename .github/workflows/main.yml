@@ -44,7 +44,6 @@ jobs:
           while read -t 25 line; do echo "$line"; done < <(tail -f runner.log)
 
       - run: |
-          sleep 10
           export KUBECONFIG="${KUBECONFIG:-$HOME/.kube/k3s.yaml}"
           echo fait
           kubectl get all -n appli
@@ -66,20 +65,15 @@ jobs:
       - run: |
           export KUBECONFIG="${KUBECONFIG:-$HOME/.kube/k3s.yaml}"
           echo fait2
-          kubectl describe application appli -n a | grep -A 12 "^Status:" || true
+          kubectl describe application appli -n argocd | grep -A 12 "^Status:" || true
           kubectl get all -n appli
-          echo fait3
-          kubectl get deployment app -n appli -o jsonpath='{.spec.template.spec.containers[0].image}{"\n"}'
       - run: |
           export KUBECONFIG="${KUBECONFIG:-$HOME/.kube/k3s.yaml}"
-          kubectl get ns appli
           kubectl get all,cm -n appli
-      - run: |
-          export KUBECONFIG="${KUBECONFIG:-$HOME/.kube/k3s.yaml}"
           kubectl get applications -n argocd -o wide || true
-          kubectl get ns appli || true
-     
-      - run: |
+          
+      - name: test curl
+        run: |
           export KUBECONFIG="${KUBECONFIG:-$HOME/.kube/k3s.yaml}"
           kubectl port-forward svc/app -n appli 8080:8080 &
           sleep 5
