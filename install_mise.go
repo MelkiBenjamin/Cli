@@ -271,7 +271,7 @@ func ConfigRunner(forgejoDir string) string {
 log: 
   level: debug
 runner:
-  capacity: 3
+  capacity: 2
   labels:
     - "self-hosted:host"
 server:
