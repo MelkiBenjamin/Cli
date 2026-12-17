@@ -512,7 +512,7 @@ jobs:
         rm -f /tmp/app-prod-v1.tar
   deploy:
     runs-on: self-hosted
-	needs: [build, argocd-et-registry]
+    needs: [build, argocd-et-registry]
     steps:
     - uses: actions/checkout@v7.0.1
     - name: Deploy Kubernetes
