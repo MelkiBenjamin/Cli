@@ -493,6 +493,11 @@ jobs:
     - uses: actions/checkout@v7.0.1
     - name: Build Docker Image
       run: docker build --network=host --progress=plain -t app-prod:v1 .
+	- run: |
+        SOCK_PATH="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/k3s/containerd/containerd.sock"
+        docker save app-prod:v1 -o /tmp/app-prod-v1.tar
+        k3s ctr --address "$SOCK_PATH" --namespace k8s.io images import /tmp/app-prod-v1.tar
+        rm -f /tmp/app-prod-v1.tar
 `
 	if isMicro {
         workflowContent += `
@@ -505,11 +510,7 @@ jobs:
         kubectl create namespace argocd
         kubectl apply -n argocd --server-side --force-conflicts -f https://raw.githubusercontent.com/argoproj/argo-cd/v3.5.6/manifests/core-install.yaml
         kubectl rollout status deployment -n argocd
-    - run: |
-        SOCK_PATH="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/k3s/containerd/containerd.sock"
-        docker save app-prod:v1 -o /tmp/app-prod-v1.tar
-        k3s ctr --address "$SOCK_PATH" --namespace k8s.io images import /tmp/app-prod-v1.tar
-        rm -f /tmp/app-prod-v1.tar
+
   deploy:
     runs-on: self-hosted
     needs: [build, argocd-et-registry]
