@@ -496,7 +496,7 @@ jobs:
 `
 	if isMicro {
         workflowContent += `
-  Deploy-ArgoCD:
+  ArgoCD:
     runs-on: self-hosted
     steps:
     - uses: actions/checkout@v7.0.1
@@ -507,17 +507,17 @@ jobs:
         kubectl rollout status deployment -n argocd
   Registry:
     runs-on: self-hosted
-	needs: [build]
+    needs: [build]
     steps:
     - uses: actions/checkout@v7.0.1
-	- run: |
+    - run: |
         SOCK_PATH="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/k3s/containerd/containerd.sock"
         docker save app-prod:v1 -o /tmp/app-prod-v1.tar
         k3s ctr --address "$SOCK_PATH" --namespace k8s.io images import /tmp/app-prod-v1.tar
         rm -f /tmp/app-prod-v1.tar
   deploy:
     runs-on: self-hosted
-    needs: [Build, Deploy-ArgoCD, Registry]
+    needs: [Build, ArgoCD, Registry]
     steps:
     - uses: actions/checkout@v7.0.1
     - name: Deploy Kubernetes
