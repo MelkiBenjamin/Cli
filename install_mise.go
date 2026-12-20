@@ -507,7 +507,7 @@ jobs:
         kubectl rollout status deployment -n argocd
   Registry:
     runs-on: self-hosted
-    needs: [build]
+    needs: [Build]
     steps:
     - uses: actions/checkout@v7.0.1
     - run: |
