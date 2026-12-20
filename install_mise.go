@@ -504,7 +504,7 @@ jobs:
       run: |
         kubectl create namespace argocd
         kubectl apply -n argocd --server-side --force-conflicts -f https://raw.githubusercontent.com/argoproj/argo-cd/v3.5.6/manifests/core-install.yaml
-        kubectl rollout status deployment --all -n argocd
+        kubectl rollout status deployment -n argocd
     - run: |
         SOCK_PATH="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/k3s/containerd/containerd.sock"
         docker save app-prod:v1 -o /tmp/app-prod-v1.tar
