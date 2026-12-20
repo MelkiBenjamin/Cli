@@ -487,46 +487,46 @@ func WorflowsGit(tools []Tool) {
 	workflowContent := `name: CI/CD Pipeline
 on: [push]
 jobs:
-  Build:
+  build:
     runs-on: self-hosted
     steps:
-    - uses: actions/checkout@v7.0.1
-    - name: Build Docker Image
-      run: docker build --network=host --progress=plain -t app-prod:v1 .
+      - uses: actions/checkout@v7.0.1
+      - name: Build Docker Image
+        run: docker build --network=host --progress=plain -t app-prod:v1 .
 `
 	if isMicro {
         workflowContent += `
-  ArgoCD:
+  argoCD:
     runs-on: self-hosted
     steps:
-    - uses: actions/checkout@v7.0.1
-    - name: install argocd
-      run: |
-        kubectl create namespace argocd
-        kubectl apply -n argocd --server-side --force-conflicts -f https://raw.githubusercontent.com/argoproj/argo-cd/v3.5.6/manifests/core-install.yaml
-        kubectl rollout status deployment -n argocd
-  Registry:
+      - uses: actions/checkout@v7.0.1
+      - name: install argocd
+        run: |
+          kubectl create namespace argocd
+          kubectl apply -n argocd --server-side --force-conflicts -f https://raw.githubusercontent.com/argoproj/argo-cd/v3.5.6/manifests/core-install.yaml
+          kubectl rollout status deployment -n argocd
+  registry:
     runs-on: self-hosted
-    needs: [Build]
+    needs: [build]
     steps:
-    - uses: actions/checkout@v7.0.1
-    - run: |
-        SOCK_PATH="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/k3s/containerd/containerd.sock"
-        docker save app-prod:v1 -o /tmp/app-prod-v1.tar
-        k3s ctr --address "$SOCK_PATH" --namespace k8s.io images import /tmp/app-prod-v1.tar
-        rm -f /tmp/app-prod-v1.tar
+      - uses: actions/checkout@v7.0.1
+      - run: |
+          SOCK_PATH="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/k3s/containerd/containerd.sock"
+          docker save app-prod:v1 -o /tmp/app-prod-v1.tar
+          k3s ctr --address "$SOCK_PATH" --namespace k8s.io images import /tmp/app-prod-v1.tar
+          rm -f /tmp/app-prod-v1.tar
   deploy:
     runs-on: self-hosted
-    needs: [Build, ArgoCD, Registry]
+    needs: [build, argoCD, eegistry]
     steps:
-    - uses: actions/checkout@v7.0.1
-    - name: Deploy Kubernetes
-      run: kubectl apply -f application.yaml
+      - uses: actions/checkout@v7.0.1
+      - name: Deploy Kubernetes
+        run: kubectl apply -f application.yaml
 `
 	} else {
 		workflowContent += `
-    - name: Deploy Docker Compose
-      run: docker compose --progress=plain up -d 
+      - name: Deploy Docker Compose
+        run: docker compose --progress=plain up -d 
 `
 	}
 	must(os.WriteFile(".github/workflows/main.yaml", []byte(workflowContent), 0o644))
