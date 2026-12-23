@@ -422,7 +422,7 @@ WantedBy=default.target
     //runShell("export KUBECONFIG="${KUBECONFIG:-$HOME/.kube/k3s.yaml}"")
     kubeconfig := filepath.Join(homeDir, ".kube", "k3s.yaml")
     cmd := fmt.Sprintf(
-	"deadline=$((SECONDS+180)); until [ -s %q ] && %q kubectl --kubeconfig=%q wait --for=condition=Ready nodes --all --timeout=10s >/dev/null 2>&1; do [ \"$SECONDS\" -ge \"$deadline\" ] && exit 1; sleep 2; done",
+	"deadline=$(( $(date +%%s) + 180 )); until [ -s %q ] && %q kubectl --kubeconfig=%q wait --for=condition=Ready nodes --all --timeout=10s >/dev/null 2>&1; do [ \"$(date +%%s)\" -ge \"$deadline\" ] && exit 1; sleep 2; done",
 	kubeconfig,
 	miseK3sBin,
 	kubeconfig,
