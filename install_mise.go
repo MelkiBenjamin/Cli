@@ -416,10 +416,10 @@ WantedBy=default.target
 	runShell("systemctl", "--user", "daemon-reload")
 	runShell("systemctl", "--user", "enable", "--now", "k3s-rootless")
 
-	// Pause pour laisser K3s s'initialiser ou crasher
-	time.Sleep(20 * time.Second)
-	//runShell("systemctl", "--user", "status", "k3s-rootless")
+	//time.Sleep(20 * time.Second)
     os.Setenv("KUBECONFIG", filepath.Join(homeDir, ".kube", "k3s.yaml"))
+    // Pause pour laisser K3s s'initialiser ou crasher
+	runShell("k3s kubectl wait --for=condition=Ready nodes --all")
 	
 	return nil
 }
