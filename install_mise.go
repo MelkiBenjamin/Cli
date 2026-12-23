@@ -419,8 +419,13 @@ WantedBy=default.target
     //time.Sleep(20 * time.Second)
     os.Setenv("KUBECONFIG", filepath.Join(homeDir, ".kube", "k3s.yaml"))
     // Pause pour laisser K3s s'initialiser ou crasher
-    runShell("export KUBECONFIG="${KUBECONFIG:-$HOME/.kube/k3s.yaml}"")
-    runShell("k3s kubectl wait --for=condition=Ready nodes --all")
+    //runShell("export KUBECONFIG="${KUBECONFIG:-$HOME/.kube/k3s.yaml}"")
+    kubeconfig := filepath.Join(homeDir, ".kube", "k3s.yaml")
+    runShell(fmt.Sprintf(
+    "KUBECONFIG=${KUBECONFIG:-%q} %q kubectl wait --for=condition=Ready nodes --all --timeout=120s",
+    kubeconfig,
+    miseK3sBin,
+))
 
 	return nil
 }
