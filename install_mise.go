@@ -422,9 +422,9 @@ WantedBy=default.target
     //runShell("export KUBECONFIG="${KUBECONFIG:-$HOME/.kube/k3s.yaml}"")
     kubeconfig := filepath.Join(homeDir, ".kube", "k3s.yaml")
     runShell(fmt.Sprintf(
-    "KUBECONFIG=${KUBECONFIG:-%q} %q kubectl wait --for=condition=Ready nodes --all --timeout=120s",
-    kubeconfig,
-    miseK3sBin,
+	"%q kubectl --kubeconfig=%q wait --for=condition=Ready nodes --all --timeout=120s",
+	miseK3sBin,
+	kubeconfig,
 ))
 
 	return nil
