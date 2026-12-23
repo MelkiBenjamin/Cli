@@ -168,8 +168,11 @@ jobs:
           ls -alh
           ls -alh .github
       
-      - run: |
-          while read -t 35 line; do echo "$line"; done < <(tail -f runner.log)
+      - name: Surveiller déploiement (Kubernetes ou Docker Compose)
+        run: |
+          until grep -qE "(Success|Failure) - Main Deploy (Kubernetes|Docker Compose)" runner.log 2>/dev/null; do sleep 2; done
+          echo "::group::Logs Forgejo Runner" && cat runner.log && echo "::endgroup::"
+          grep -qE "Success - Main Deploy (Kubernetes|Docker Compose)" runner.log
 
       - run: curl http://localhost:8080
 
