@@ -39,6 +39,7 @@ jobs:
           cat .github/workflows/main.yaml
           echo suite
           cat .github/workflows/main.yml
+          cat Dockerfile
 
       - name: Surveiller déploiement (Kubernetes ou Docker Compose)
         run: |
