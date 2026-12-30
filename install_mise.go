@@ -544,6 +544,7 @@ var cmdDockerizer = `
     dockerizer . && \
     sed -i '1,5d' Dockerfile && \
     sed -i '1,3d' docker-compose.yml && \
+	sed -i "s|alpine:latest|alpine:3.25.1|" Dockerfile && \
 	cp .env.example .env && \
     sed -i "s|.*build:.*|    image: app-prod:v1|" docker-compose.yml && \
     sed -i '/context:/d; /dockerfile:/d' docker-compose.yml && \
