@@ -545,10 +545,10 @@ var cmdDockerizer = `
     sed -i '1,5d' Dockerfile && \
     sed -i '1,3d' docker-compose.yml && \
 	sed -i "s|alpine:latest|alpine:3.25.1|" Dockerfile && \
-    sed -i '/^[[:space:]]*RUN apk --no-cache add ca-certificates[[:space:]]*$/d' Dockerfile
-	sed -i -E 's/^[[:space:]]*USER[[:space:]]+appuser([[:space:]]|$)/USER nobody:nobody\1/' Dockerfile
-	sed -i '' -E 's|^[[:space:]]*RUN addgroup -S appgroup && adduser -S appuser -G appgroup[[:space:]]*$|COPY --from=builder /etc/passwd /etc/passwd|' Dockerfile
-	sed -i -E 's|^[[:space:]]*RUN chown -R appuser:appgroup /app[[:space:]]*$|COPY --from=builder /etc/group /etc/group|' Dockerfile
+    sed -i '/^[[:space:]]*RUN apk --no-cache add ca-certificates[[:space:]]*$/d' Dockerfile && \
+	sed -i -E 's/^[[:space:]]*USER[[:space:]]+appuser([[:space:]]|$)/USER nobody:nobody\1/' Dockerfile && \
+	sed -i '' -E 's|^[[:space:]]*RUN addgroup -S appgroup && adduser -S appuser -G appgroup[[:space:]]*$|COPY --from=builder /etc/passwd /etc/passwd|' Dockerfile && \
+	sed -i -E 's|^[[:space:]]*RUN chown -R appuser:appgroup /app[[:space:]]*$|COPY --from=builder /etc/group /etc/group|' Dockerfile && \
 	cp .env.example .env && \
     sed -i "s|.*build:.*|    image: app-prod:v1|" docker-compose.yml && \
     sed -i '/context:/d; /dockerfile:/d' docker-compose.yml && \
