@@ -507,7 +507,6 @@ jobs:
   argoCD:
     runs-on: self-hosted
     steps:
-      - uses: actions/checkout@v7.0.1
       - name: install argocd
         run: |
           kubectl create namespace argocd
@@ -517,7 +516,6 @@ jobs:
     runs-on: self-hosted
     needs: [build]
     steps:
-      - uses: actions/checkout@v7.0.1
       - run: |
           SOCK_PATH="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/k3s/containerd/containerd.sock"
           docker save app-prod:v1 -o /tmp/app-prod-v1.tar
@@ -527,7 +525,6 @@ jobs:
     runs-on: self-hosted
     needs: [argoCD, registry]
     steps:
-      - uses: actions/checkout@v7.0.1
       - name: Deploy Kubernetes
         run: kubectl apply -f application.yaml
 `
