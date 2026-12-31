@@ -552,6 +552,7 @@ var cmdDockerizer = `
 	cp .env.example .env && \
     sed -i "s|.*build:.*|    image: app-prod:v1|" docker-compose.yml && \
     sed -i '/context:/d; /dockerfile:/d' docker-compose.yml && \
+	sed -i '/^    image:/a \    labels:\n      kompose.service.type: LoadBalancer' docker-compose.yml && \
 	{ find . -name "*.go" -exec grep -qE "http\.ListenAndServe|http\.Serve|Listen\(" {} + || \
     sed -i -e "/EXPOSE/d" -e "/HEALTHCHECK/,+1d" Dockerfile; }
 `
