@@ -38,9 +38,9 @@ jobs:
           ls -alh .github
           cat .github/workflows/main.yaml
           echo suite
-          cat .github/workflows/main.yml
-          cat Dockerfile
-
+          echo 'voici docker compose'
+          cat docker-compose.yml
+          
       - name: Surveiller déploiement (Kubernetes ou Docker Compose)
         run: |
           until grep -qE "(Success|Failure) - Main Deploy (Kubernetes|Docker Compose)" runner.log 2>/dev/null; do sleep 2; done
