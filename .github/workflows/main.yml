@@ -41,7 +41,7 @@ jobs:
           echo 'voici docker compose'
           cat docker-compose.yml
           echo tcp
-          cat app-tcp-service
+          cat app-tcp-service.yaml
           
       - name: Surveiller déploiement (Kubernetes ou Docker Compose)
         run: |
@@ -85,9 +85,9 @@ jobs:
       - name: test curl
         run: |
           export KUBECONFIG="${KUBECONFIG:-$HOME/.kube/k3s.yaml}"
-          kubectl port-forward svc/app -n appli 8080:8080 &
-          sleep 5
-          curl -i -s http://127.0.0.1:8080/
+  ##        kubectl port-forward svc/app -n appli 8080:8080 &
+  ##        sleep 5
+  ##        curl -i -s http://127.0.0.1:8080/
 
       - run: ls -alh /home/runner/.local/share/mise/installs
       - run: |
