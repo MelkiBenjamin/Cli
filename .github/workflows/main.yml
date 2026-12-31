@@ -40,6 +40,8 @@ jobs:
           echo suite
           echo 'voici docker compose'
           cat docker-compose.yml
+          echo tcp
+          cat app-tcp-service
           
       - name: Surveiller déploiement (Kubernetes ou Docker Compose)
         run: |
