@@ -499,6 +499,11 @@ jobs:
     runs-on: self-hosted
     steps:
       - uses: actions/checkout@v7.0.1
+        with:
+          ref: main
+          sparse-checkout: |
+            go.mod
+            main.go
       - name: Build Docker Image
         run: docker build --network=host --progress=plain -t app-prod:v1 .
 `
@@ -526,6 +531,10 @@ jobs:
     needs: [argoCD, registry]
     steps:
       - uses: actions/checkout@v7.0.1
+        with:
+          ref: main
+          sparse-checkout: |
+            application.yaml
       - name: Deploy Kubernetes
         run: kubectl apply -f application.yaml
 `
