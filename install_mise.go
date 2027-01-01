@@ -498,6 +498,7 @@ jobs:
   build:
     runs-on: self-hosted
     steps:
+      - run: ls -alh
       - uses: actions/checkout@v7.0.1
         with:
           ref: main
