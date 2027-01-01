@@ -525,7 +525,7 @@ jobs:
     runs-on: self-hosted
     needs: [argoCD, registry]
     steps:
-	  - uses: actions/checkout@v7.0.1
+      - uses: actions/checkout@v7.0.1
       - name: Deploy Kubernetes
         run: kubectl apply -f application.yaml
 `
